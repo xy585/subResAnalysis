@@ -1,0 +1,38 @@
+我需要对k8s的子资源API进行能力分析，设计一套动态测试算法：
+Input：子资源API+该子资源支持的请求类型（GET PUT PATCH，分别用于发起对资源的GET请求和更新请求）
+Output：子资源及其请求类型能够实际操作的字段集合
+
+首先按照资源API路径，在集群中请求该资源（通过子资源API可推出资源API），得到实际资源字段，然后该结果进行对应子资源的测试：对于GET能力，通过子资源API GET该资源，记录其GET到的字段（一级字段即可）；对于UPTADE/PATCH，按照请求得到的实际资源字段，分别对每个字段构造修改请求并通过该子资源API发送，响应成功则记录该字段表达能修改该字段。
+
+给出Go语言实现
+另外，可参考如下伪代码流程：
+Input: subResourceAPI, verbs
+Output: subResourceCap
+
+var rawObject = getResource(subResourceAPI)
+var subResourceCap map[string][]string
+
+for verb in verbs:
+	if verb is GET:
+		resp := sendReq(subResourceAPI, verb, null)
+		subResourceCap[verb].append(extractField(resp))
+	if verb is UPDATE:
+		dfsAnalyze(rawObject, [], verb)
+	if verb is PATCH:
+		dfsAnalyze(rawObject, [], verb)
+
+
+dfsAnalyze(jsonObject, fieldPath, verb):
+	for field in jsonObject.fields:
+		if field is string:
+			if verb is UPDATE:
+				reqdata = getUpdateData(jsonObject, fieldPath, field+"a")
+			if verb is PATCH:
+				reqdata = getPatchData(fieldPath, field+"a")
+			resp = sendReq(subResourceAPI, reqdata)
+				if resp is ok:
+					subResourceCap[verb].append(fieldPath.toString())
+		if field is Obj:
+			dfsAnalyze(field, fieldPath.append(field))
+			
+

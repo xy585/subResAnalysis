@@ -1,0 +1,29 @@
+# 子资源能力分析配置文件
+
+# 输出配置
+output:
+  # 输出模式: stdout (标准输出) 或 file (文件)
+  mode: stdout
+  # 当mode为file时，指定输出文件路径
+  filePath: "analysis_result.json"
+
+# 子资源列表
+subResources:
+  # - api: "/api/v1/namespaces/default/pods/nginx/status"
+  #   verbs:
+  #     - GET
+  #     - PATCH
+  #     - UPDATE
+  
+  - api: "/api/v1/namespaces/default/pods/nginx/ephemeralcontainers"
+    verbs:
+      - GET
+      - PATCH
+      - UPDATE
+  
+  # 可以添加更多子资源配置
+  # - api: "/apis/apps/v1/namespaces/default/deployments/myapp/scale"
+  #   verbs:
+  #     - GET
+  #     - PATCH
+  #     - UPDATE

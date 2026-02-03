@@ -1,0 +1,44 @@
+[
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/status",
+    "capabilities": {
+      "GET": [
+        "spec",
+        "status",
+        "kind",
+        "apiVersion",
+        "metadata"
+      ],
+      "PATCH": [
+        "status.phase",
+        "status.hostIP",
+        "metadata.labels.run"
+      ],
+      "UPDATE": [
+        "status.phase",
+        "status.hostIP",
+        "metadata.labels.run"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/ephemeralcontainers",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.labels.run",
+        "status.hostIP"
+      ],
+      "UPDATE": [
+        "metadata.labels.run",
+        "status.hostIP"
+      ]
+    }
+  }
+]

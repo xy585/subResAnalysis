@@ -1,0 +1,94 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: example-cronjob
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of CronJob"
+  finalizers:
+    - example.com/finalizer
+spec:
+  schedule: "*/5 * * * *"
+  startingDeadlineSeconds: 100
+  concurrencyPolicy: Forbid
+  suspend: false
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 4
+      activeDeadlineSeconds: 3600
+      ttlSecondsAfterFinished: 100
+      completions: 1
+      parallelism: 1
+      template:
+        metadata:
+          labels:
+            app: example
+            job-group: cron
+          annotations:
+            description: "Pod template for CronJob"
+        spec:
+          restartPolicy: OnFailure
+          terminationGracePeriodSeconds: 30
+          dnsPolicy: ClusterFirst
+          nodeSelector:
+            disktype: ssd
+          tolerations:
+            - key: "key1"
+              operator: "Exists"
+              effect: "NoSchedule"
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: disktype
+                        operator: In
+                        values:
+                          - ssd
+          containers:
+            - name: busybox
+              image: busybox:1.36
+              imagePullPolicy: IfNotPresent
+              command:
+                - "/bin/sh"
+                - "-c"
+                - "echo Hello CronJob; sleep 30"
+              args:
+                - "--verbose"
+              workingDir: /app
+              ports:
+                - name: http
+                  containerPort: 8080
+                  protocol: TCP
+              env:
+                - name: ENV_VAR1
+                  value: "value1"
+                - name: ENV_VAR2
+                  valueFrom:
+                    configMapKeyRef:
+                      name: example-config
+                      key: config-key
+                - name: SECRET_VAR
+                  valueFrom:
+                    secretKeyRef:
+                      name: example-secret
+                      key: secret-key
+              resources:
+                requests:
+                  cpu: "500m"
+                  memory: "256Mi"
+                limits:
+                  cpu: "1"
+                  memory: "512Mi"
+              volumeMounts:
+                - name: config-vol
+                  mountPath: /etc/config
+          volumes:
+            - name: config-vol
+              configMap:
+                name: example-config

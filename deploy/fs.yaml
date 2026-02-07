@@ -1,0 +1,41 @@
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: FlowSchema
+metadata:
+  name: example-flowschema
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of FlowSchema"
+  finalizers:
+    - example.com/finalizer
+spec:
+  priorityLevelConfiguration:
+    name: example-prioritylevel
+  matchingPrecedence: 1000
+  distinguisherMethod:
+    type: ByUser
+  rules:
+    - resourceRules:
+        - verbs:
+            - '*'
+          apiGroups:
+            - '*'
+          resources:
+            - '*'
+          namespaces:
+            - '*'
+      subjects:
+        - kind: User
+          user:
+            name: example-user
+        - kind: Group
+          group:
+            name: example-group
+status:
+  conditions:
+    - type: FlowSchemaReady
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: AllChecksPassed
+      message: "FlowSchema is ready"

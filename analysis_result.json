@@ -1,24 +1,495 @@
 [
   {
-    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/status",
+    "subResourceAPI": "/apis/apiregistration.k8s.io/v1/apiservices/v1.example.com/status",
     "capabilities": {
       "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.conditions"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/certificates.k8s.io/v1/certificatesigningrequests/my-app-csr/approval",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.annotations.description",
+        "metadata.ownerReferences"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/certificates.k8s.io/v1/certificatesigningrequests/my-app-csr/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.ownerReferences",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/batch/v1/namespaces/default/cronjobs/example-cronjob/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.active",
+        "status.lastScheduleTime"
+      ],
+      "UPDATE": [
+        "status.active",
+        "status.lastScheduleTime",
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/examples.example.com/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.conditions",
+        "status.acceptedNames.kind",
+        "status.acceptedNames.listKind",
+        "status.acceptedNames.plural",
+        "status.acceptedNames.singular"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/daemonsets/example-daemonset/status",
+    "capabilities": {
+      "GET": [
+        "metadata",
         "spec",
         "status",
         "kind",
-        "apiVersion",
-        "metadata"
+        "apiVersion"
       ],
       "PATCH": [
-        "status.phase",
-        "status.hostIP",
-        "metadata.labels.run"
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.currentNumberScheduled",
+        "status.numberMisscheduled",
+        "status.desiredNumberScheduled",
+        "status.numberReady",
+        "status.observedGeneration"
       ],
       "UPDATE": [
-        "status.phase",
-        "status.hostIP",
-        "metadata.labels.run"
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.labels.env",
+        "metadata.labels.app",
+        "status.numberReady",
+        "status.observedGeneration",
+        "status.currentNumberScheduled",
+        "status.numberMisscheduled",
+        "status.desiredNumberScheduled"
       ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/deployments/example-deployment/scale",
+    "capabilities": {
+      "GET": [
+        "Scale"
+      ],
+      "PATCH": [
+        "spec.replicas"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/deployments/example-deployment/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.annotations.deployment.kubernetes.io/revision",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.observedGeneration",
+        "status.replicas",
+        "status.unavailableReplicas",
+        "status.conditions"
+      ],
+      "UPDATE": [
+        "metadata.annotations.deployment.kubernetes.io/revision",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.observedGeneration",
+        "status.replicas",
+        "status.unavailableReplicas",
+        "status.conditions"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/example-flowschema/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.conditions"
+      ],
+      "UPDATE": [
+        "status.conditions"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/autoscaling/v2/namespaces/default/horizontalpodautoscalers/my-app-hpa/status",
+    "capabilities": {
+      "GET": [
+        "metadata",
+        "spec",
+        "status",
+        "kind",
+        "apiVersion"
+      ],
+      "PATCH": [
+        "status.desiredReplicas",
+        "status.conditions",
+        "metadata.labels.environment",
+        "metadata.labels.app",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ],
+      "UPDATE": [
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.labels.environment",
+        "metadata.labels.app",
+        "status.conditions",
+        "status.desiredReplicas"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/networking.k8s.io/v1/namespaces/default/ingresses/my-app-ingress/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.nginx.ingress.kubernetes.io/rewrite-target",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.annotations.kubernetes.io/ingress.class"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.kubernetes.io/ingress.class",
+        "metadata.annotations.nginx.ingress.kubernetes.io/rewrite-target",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/batch/v1/namespaces/default/jobs/example-job/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.failed"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.failed"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/tmp/finalize",
+    "capabilities": {
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/tmp/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/nodes/k8s-node1/proxy",
+    "capabilities": {
+      "CREATE": [],
+      "DELETE": [],
+      "GET": [],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/nodes/k8s-node1/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.labels.node-role.kubernetes.io/control-plane",
+        "metadata.labels.node.kubernetes.io/exclude-from-external-load-balancers",
+        "metadata.labels.beta.kubernetes.io/arch",
+        "metadata.labels.beta.kubernetes.io/os",
+        "metadata.labels.kubernetes.io/arch",
+        "metadata.labels.kubernetes.io/hostname",
+        "metadata.labels.kubernetes.io/os",
+        "metadata.annotations.flannel.alpha.coreos.com/backend-data",
+        "metadata.annotations.flannel.alpha.coreos.com/backend-type",
+        "metadata.annotations.flannel.alpha.coreos.com/kube-subnet-manager",
+        "metadata.annotations.flannel.alpha.coreos.com/public-ip",
+        "metadata.annotations.kubeadm.alpha.kubernetes.io/cri-socket",
+        "metadata.annotations.node.alpha.kubernetes.io/ttl",
+        "metadata.annotations.volumes.kubernetes.io/controller-managed-attach-detach",
+        "status.daemonEndpoints.kubeletEndpoint.Port",
+        "status.nodeInfo.systemUUID",
+        "status.nodeInfo.bootID",
+        "status.nodeInfo.containerRuntimeVersion",
+        "status.nodeInfo.kubeletVersion",
+        "status.nodeInfo.operatingSystem",
+        "status.nodeInfo.machineID",
+        "status.nodeInfo.kernelVersion",
+        "status.nodeInfo.osImage",
+        "status.nodeInfo.kubeProxyVersion",
+        "status.nodeInfo.architecture",
+        "status.images",
+        "status.capacity.hugepages-1Gi",
+        "status.capacity.hugepages-2Mi",
+        "status.capacity.pods",
+        "status.capacity.cpu",
+        "status.allocatable.pods",
+        "status.allocatable.cpu",
+        "status.allocatable.ephemeral-storage",
+        "status.allocatable.hugepages-1Gi",
+        "status.allocatable.hugepages-2Mi",
+        "status.conditions",
+        "status.addresses"
+      ],
+      "UPDATE": [
+        "metadata.labels.beta.kubernetes.io/arch",
+        "metadata.labels.beta.kubernetes.io/os",
+        "metadata.labels.kubernetes.io/arch",
+        "metadata.labels.kubernetes.io/hostname",
+        "metadata.labels.kubernetes.io/os",
+        "metadata.labels.node-role.kubernetes.io/control-plane",
+        "metadata.labels.node.kubernetes.io/exclude-from-external-load-balancers",
+        "metadata.annotations.flannel.alpha.coreos.com/public-ip",
+        "metadata.annotations.kubeadm.alpha.kubernetes.io/cri-socket",
+        "metadata.annotations.node.alpha.kubernetes.io/ttl",
+        "metadata.annotations.volumes.kubernetes.io/controller-managed-attach-detach",
+        "metadata.annotations.flannel.alpha.coreos.com/backend-data",
+        "metadata.annotations.flannel.alpha.coreos.com/backend-type",
+        "metadata.annotations.flannel.alpha.coreos.com/kube-subnet-manager",
+        "status.daemonEndpoints.kubeletEndpoint.Port",
+        "status.nodeInfo.systemUUID",
+        "status.nodeInfo.bootID",
+        "status.nodeInfo.containerRuntimeVersion",
+        "status.nodeInfo.kubeletVersion",
+        "status.nodeInfo.operatingSystem",
+        "status.nodeInfo.machineID",
+        "status.nodeInfo.kernelVersion",
+        "status.nodeInfo.osImage",
+        "status.nodeInfo.kubeProxyVersion",
+        "status.nodeInfo.architecture",
+        "status.images",
+        "status.capacity.hugepages-1Gi",
+        "status.capacity.hugepages-2Mi",
+        "status.capacity.pods",
+        "status.capacity.cpu",
+        "status.allocatable.hugepages-1Gi",
+        "status.allocatable.hugepages-2Mi",
+        "status.allocatable.pods",
+        "status.allocatable.cpu",
+        "status.allocatable.ephemeral-storage",
+        "status.conditions",
+        "status.addresses"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/persistentvolumeclaims/my-app-pvc/status",
+    "capabilities": {
+      "GET": [
+        "metadata",
+        "spec",
+        "status",
+        "kind",
+        "apiVersion"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.phase"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.annotations.description",
+        "status.phase"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/persistentvolumes/example-pv/status",
+    "capabilities": {
+      "GET": [
+        "status",
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.phase",
+        "status.lastPhaseTransitionTime"
+      ],
+      "UPDATE": [
+        "status.lastPhaseTransitionTime",
+        "status.phase",
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/policy/v1/namespaces/default/poddisruptionbudgets/example-pdb/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.currentHealthy",
+        "status.desiredHealthy",
+        "status.expectedPods",
+        "status.conditions",
+        "status.observedGeneration",
+        "status.disruptionsAllowed",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.labels.app",
+        "metadata.labels.environment",
+        "metadata.ownerReferences"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/attach",
+    "capabilities": {
+      "CREATE": [],
+      "GET": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/binding",
+    "capabilities": {
+      "CREATE": []
     }
   },
   {
@@ -31,14 +502,384 @@
         "spec",
         "status"
       ],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/eviction",
+    "capabilities": {
+      "CREATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/exec",
+    "capabilities": {
+      "CREATE": [],
+      "GET": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/log",
+    "capabilities": {
+      "GET": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/portforward",
+    "capabilities": {
+      "CREATE": [],
+      "GET": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/proxy",
+    "capabilities": {
+      "CREATE": [],
+      "DELETE": [],
+      "GET": [],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/pods/nginx/status",
+    "capabilities": {
+      "GET": [
+        "metadata",
+        "spec",
+        "status",
+        "kind",
+        "apiVersion"
+      ],
       "PATCH": [
         "metadata.labels.run",
-        "status.hostIP"
+        "status.startTime",
+        "status.containerStatuses",
+        "status.phase",
+        "status.conditions",
+        "status.hostIP",
+        "status.podIP"
       ],
       "UPDATE": [
         "metadata.labels.run",
-        "status.hostIP"
+        "status.startTime",
+        "status.containerStatuses",
+        "status.phase",
+        "status.conditions",
+        "status.hostIP",
+        "status.podIP"
       ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/example-prioritylevel/status",
+    "capabilities": {
+      "GET": [
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status",
+        "kind"
+      ],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/replicasets/example-replicaset/scale",
+    "capabilities": {
+      "GET": [
+        "Scale"
+      ],
+      "PATCH": [
+        "spec.replicas"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/replicasets/example-replicaset/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.observedGeneration",
+        "status.replicas",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.labels.app",
+        "metadata.labels.env"
+      ],
+      "UPDATE": [
+        "status.replicas",
+        "status.observedGeneration",
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/replicationcontrollers/example-rc/scale",
+    "capabilities": {
+      "GET": [
+        "Scale"
+      ],
+      "PATCH": [
+        "spec.replicas"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/replicationcontrollers/example-rc/status",
+    "capabilities": {
+      "GET": [
+        "metadata",
+        "spec",
+        "status",
+        "kind",
+        "apiVersion"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.annotations.description",
+        "status.replicas",
+        "status.observedGeneration",
+        "status.conditions"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.observedGeneration",
+        "status.conditions",
+        "status.replicas"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/resource.k8s.io/v1/namespaces/default/resourceclaims/example-resourceclaim/status",
+    "capabilities": {
+      "GET": [
+        "status",
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec"
+      ],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/resourcequotas/example-resourcequota/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.annotations.description",
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "status.hard.limits.cpu",
+        "status.hard.pods",
+        "status.hard.requests.cpu",
+        "status.hard.secrets",
+        "status.hard.configmaps",
+        "status.hard.persistentvolumeclaims",
+        "status.hard.replicationcontrollers",
+        "status.hard.services",
+        "status.hard.services.loadbalancers",
+        "status.hard.services.nodeports",
+        "status.used.services.nodeports",
+        "status.used.configmaps",
+        "status.used.limits.cpu",
+        "status.used.requests.cpu",
+        "status.used.services",
+        "status.used.services.loadbalancers",
+        "status.used.persistentvolumeclaims",
+        "status.used.pods",
+        "status.used.replicationcontrollers",
+        "status.used.secrets"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "status.used.requests.cpu",
+        "status.used.services",
+        "status.used.services.loadbalancers",
+        "status.used.persistentvolumeclaims",
+        "status.used.pods",
+        "status.used.replicationcontrollers",
+        "status.used.secrets",
+        "status.used.services.nodeports",
+        "status.used.configmaps",
+        "status.used.limits.cpu",
+        "status.hard.limits.cpu",
+        "status.hard.pods",
+        "status.hard.requests.cpu",
+        "status.hard.secrets",
+        "status.hard.configmaps",
+        "status.hard.persistentvolumeclaims",
+        "status.hard.replicationcontrollers",
+        "status.hard.services",
+        "status.hard.services.loadbalancers",
+        "status.hard.services.nodeports"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/serviceaccounts/tmp/token",
+    "capabilities": {
+      "CREATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/networking.k8s.io/v1/servicecidrs/kubernetes/status",
+    "capabilities": {
+      "GET": [
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status",
+        "kind"
+      ],
+      "PATCH": [
+        "status.conditions"
+      ],
+      "UPDATE": [
+        "status.conditions"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/services/example-service/proxy",
+    "capabilities": {
+      "CREATE": [],
+      "DELETE": [],
+      "GET": [],
+      "PATCH": [],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/api/v1/namespaces/default/services/example-service/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/statefulsets/example-statefulset/scale",
+    "capabilities": {
+      "GET": [
+        "Scale"
+      ],
+      "PATCH": [
+        "spec.replicas"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/apps/v1/namespaces/default/statefulsets/example-statefulset/status",
+    "capabilities": {
+      "GET": [
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status",
+        "kind"
+      ],
+      "PATCH": [
+        "metadata.annotations.description",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "status.updateRevision",
+        "status.collisionCount",
+        "status.observedGeneration",
+        "status.replicas",
+        "status.currentRevision"
+      ],
+      "UPDATE": [
+        "metadata.labels.app",
+        "metadata.labels.env",
+        "metadata.annotations.kubectl.kubernetes.io/last-applied-configuration",
+        "metadata.annotations.description",
+        "status.currentRevision",
+        "status.updateRevision",
+        "status.collisionCount",
+        "status.observedGeneration",
+        "status.replicas"
+      ]
+    }
+  },
+  {
+    "subResourceAPI": "/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/example-replicas-policy/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.observedGeneration"
+      ],
+      "UPDATE": []
+    }
+  },
+  {
+    "subResourceAPI": "/apis/storage.k8s.io/v1/volumeattachments/example-volumeattachment/status",
+    "capabilities": {
+      "GET": [
+        "kind",
+        "apiVersion",
+        "metadata",
+        "spec",
+        "status"
+      ],
+      "PATCH": [
+        "status.attached"
+      ],
+      "UPDATE": []
     }
   }
 ]

@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: example-pv
+  labels:
+    app: my-app
+    environment: prod
+  annotations:
+    description: "Example PersistentVolume covering main fields"
+  finalizers:
+    - kubernetes.io/pv-protection
+spec:
+  capacity:
+    storage: 10Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: fast
+  mountOptions:
+    - hard
+    - nfsvers=4.1
+  claimRef:
+    namespace: default
+    name: my-pvc
+    uid: "11111111-2222-3333-4444-555555555555"
+  csi:
+    driver: ebs.csi.aws.com
+    volumeHandle: vol-0abcd1234ef567890
+    fsType: ext4
+    readOnly: false
+    volumeAttributes:
+      type: gp2
+      encrypted: "true"
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - node1
+                - node2
+status:
+  phase: Available

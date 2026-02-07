@@ -1,29 +1,277 @@
-# 子资源能力分析配置文件
-
-# 输出配置
 output:
   # 输出模式: stdout (标准输出) 或 file (文件)
-  mode: stdout
+  mode: file
   # 当mode为file时，指定输出文件路径
   filePath: "analysis_result.json"
 
-# 子资源列表
 subResources:
-  # - api: "/api/v1/namespaces/default/pods/nginx/status"
+  - api: "/apis/apiregistration.k8s.io/v1/apiservices/v1.example.com/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/certificates.k8s.io/v1/certificatesigningrequests/my-app-csr/approval"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/certificates.k8s.io/v1/certificatesigningrequests/my-app-csr/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/batch/v1/namespaces/default/cronjobs/example-cronjob/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apiextensions.k8s.io/v1/customresourcedefinitions/examples.example.com/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/daemonsets/example-daemonset/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/deployments/example-deployment/scale"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/deployments/example-deployment/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/example-flowschema/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/autoscaling/v2/namespaces/default/horizontalpodautoscalers/my-app-hpa/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/networking.k8s.io/v1/namespaces/default/ingresses/my-app-ingress/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/batch/v1/namespaces/default/jobs/example-job/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/tmp/finalize"
+    verbs:
+      - UPDATE
+
+  - api: "/api/v1/namespaces/tmp/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/nodes/k8s-node1/proxy"
+    verbs:
+      - GET
+      - CREATE
+      - UPDATE
+      - PATCH
+      - DELETE
+
+  - api: "/api/v1/nodes/k8s-node1/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/persistentvolumeclaims/my-app-pvc/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/persistentvolumes/example-pv/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/policy/v1/namespaces/default/poddisruptionbudgets/example-pdb/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/pods/nginx/attach"
+    verbs:
+      - GET
+      - CREATE
+
+  - api: "/api/v1/namespaces/default/pods/nginx/binding"
+    verbs:
+      - CREATE
+
+  # - api: "/apis/scheduling.k8s.io/v1alpha1/namespaces/default/podschedulingcontexts/example-podschedulingcontext/status"
   #   verbs:
   #     - GET
-  #     - PATCH
   #     - UPDATE
-  
+  #     - PATCH
+
   - api: "/api/v1/namespaces/default/pods/nginx/ephemeralcontainers"
     verbs:
       - GET
-      - PATCH
       - UPDATE
-  
-  # 可以添加更多子资源配置
-  # - api: "/apis/apps/v1/namespaces/default/deployments/myapp/scale"
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/pods/nginx/eviction"
+    verbs:
+      - CREATE
+
+  - api: "/api/v1/namespaces/default/pods/nginx/exec"
+    verbs:
+      - GET
+      - CREATE
+
+  - api: "/api/v1/namespaces/default/pods/nginx/log"
+    verbs:
+      - GET
+
+  - api: "/api/v1/namespaces/default/pods/nginx/portforward"
+    verbs:
+      - GET
+      - CREATE
+
+  - api: "/api/v1/namespaces/default/pods/nginx/proxy"
+    verbs:
+      - GET
+      - CREATE
+      - UPDATE
+      - PATCH
+      - DELETE
+
+  - api: "/api/v1/namespaces/default/pods/nginx/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/example-prioritylevel/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/replicasets/example-replicaset/scale"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/replicasets/example-replicaset/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/replicationcontrollers/example-rc/scale"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/replicationcontrollers/example-rc/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/resource.k8s.io/v1/namespaces/default/resourceclaims/example-resourceclaim/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/resourcequotas/example-resourcequota/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/serviceaccounts/tmp/token"
+    verbs:
+      - CREATE
+
+  - api: "/apis/networking.k8s.io/v1/servicecidrs/kubernetes/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/api/v1/namespaces/default/services/example-service/proxy"
+    verbs:
+      - GET
+      - CREATE
+      - UPDATE
+      - PATCH
+      - DELETE
+
+  - api: "/api/v1/namespaces/default/services/example-service/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/statefulsets/example-statefulset/scale"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/apps/v1/namespaces/default/statefulsets/example-statefulset/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  # - api: "/apis/migration.k8s.io/v1alpha1/storageversionmigrations/svm/status"
   #   verbs:
   #     - GET
-  #     - PATCH
   #     - UPDATE
+  #     - PATCH
+
+  # - api: "/apis/internal.apiserver.k8s.io/v1alpha1/storageversions/example-crds.example.com/status"
+  #   verbs:
+  #     - GET
+  #     - UPDATE
+  #     - PATCH
+
+  - api: "/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/example-replicas-policy/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+
+  - api: "/apis/storage.k8s.io/v1/volumeattachments/example-volumeattachment/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+  
+  

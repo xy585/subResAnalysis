@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: example-replicaset
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of ReplicaSet"
+  finalizers:
+    - example.com/finalizer
+spec:
+  replicas: 3
+  minReadySeconds: 10
+  selector:
+    matchLabels:
+      app: example
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: example
+        tier: backend
+      annotations:
+        description: "Pod template for ReplicaSet"
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26
+          imagePullPolicy: IfNotPresent
+          command:
+            - "/bin/sh"
+            - "-c"
+            - "echo Hello Kubernetes"
+          args:
+            - "--verbose"
+          workingDir: /app
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          env:
+            - name: ENV_VAR1
+              value: "value1"
+            - name: ENV_VAR2
+              valueFrom:
+                configMapKeyRef:
+                  name: example-config
+                  key: config-key
+            - name: SECRET_VAR
+              valueFrom:
+                secretKeyRef:
+                  name: example-secret
+                  key: secret-key
+          resources:
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+            requests:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config
+              readOnly: true
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        disktype: ssd
+      tolerations:
+        - key: "key1"
+          operator: "Exists"
+          effect: "NoSchedule"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values:
+                      - ssd
+      volumes:
+        - name: config-volume
+          configMap:
+            name: example-config
+status:
+  replicas: 3
+  fullyLabeledReplicas: 3
+  readyReplicas: 2
+  availableReplicas: 2
+  observedGeneration: 1
+  conditions:
+    - type: Available
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: MinimumReplicasAvailable
+      message: "ReplicaSet has minimum available replicas"

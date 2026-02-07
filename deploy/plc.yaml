@@ -1,0 +1,21 @@
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: PriorityLevelConfiguration
+metadata:
+  name: example-prioritylevel
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of PriorityLevelConfiguration"
+  finalizers:
+    - example.com/finalizer
+spec:
+  type: Limited
+  limited:
+    nominalConcurrencyShares: 100
+    limitResponse:
+      type: Queue
+      queuing:
+        queues: 5
+        handSize: 3
+        queueLengthLimit: 50

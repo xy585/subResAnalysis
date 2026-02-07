@@ -18,6 +18,9 @@ func sendSubResourceRequest(config *rest.Config, apiInfo *APIInfo, path string, 
 	if method == "UPDATE" {
 		method = "PUT"
 	}
+	if method == "CREATE" {
+		method = "POST"
+	}
 	// 复制config并设置GroupVersion
 	configCopy := *config
 	if apiInfo.Group == "" {

@@ -1,0 +1,80 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: examples.example.com
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of CRD"
+  finalizers:
+    - example.com/finalizer
+spec:
+  group: example.com
+  names:
+    plural: examples
+    singular: example
+    kind: Example
+    shortNames:
+      - ex
+    categories:
+      - all
+  scope: Namespaced
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                field1:
+                  type: string
+                field2:
+                  type: integer
+                  minimum: 0
+                nestedField:
+                  type: object
+                  properties:
+                    subField:
+                      type: boolean
+            status:
+              type: object
+              properties:
+                state:
+                  type: string
+                message:
+                  type: string
+      additionalPrinterColumns:
+        - name: Field1
+          type: string
+          description: "Example field1"
+          jsonPath: .spec.field1
+        - name: State
+          type: string
+          description: "Status state"
+          jsonPath: .status.state
+      subresources:
+        status: {}
+        scale:
+          specReplicasPath: .spec.replicas
+          statusReplicasPath: .status.replicas
+          labelSelectorPath: .status.labelSelector
+      deprecated: true
+      deprecationWarning: "v2"
+  preserveUnknownFields: false
+  conversion:
+    strategy: Webhook
+    webhook:
+      clientConfig:
+        service:
+          name: example-webhook
+          namespace: default
+          path: /convert
+        caBundle: ""
+      conversionReviewVersions:
+        - v1
+        - v1beta1

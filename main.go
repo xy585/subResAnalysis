@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/gertd/go-pluralize"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -90,6 +91,13 @@ func AnalyzeSubResourceCapability(subResourceAPI string, verbs []string) (*SubRe
 				continue
 			}
 			cap.Capabilities[verb] = fields
+		case "CREATE":
+			fields, err := analyzeCreateCapability(config, apiInfo, rawObject)
+			if err != nil {
+				log.Printf("failed to analyze CREATE capability: %v", err)
+				continue
+			}
+			cap.Capabilities[verb] = fields
 		}
 	}
 
@@ -97,7 +105,10 @@ func AnalyzeSubResourceCapability(subResourceAPI string, verbs []string) (*SubRe
 	for verb := range cap.Capabilities {
 		cap.Capabilities[verb] = simplifyFields(cap.Capabilities[verb])
 	}
-
+	resetObj, err := json.Marshal(originalObject)
+	if err == nil {
+		sendSubResourceRequest(config, apiInfo, buildSubResourcePath(apiInfo), "UPDATE", resetObj)
+	}
 	return cap, nil
 }
 
@@ -113,7 +124,7 @@ func analyzeGetCapability(config *rest.Config, apiInfo *APIInfo) ([]string, erro
 	}
 
 	// 提取一级字段
-	fields := extractTopLevelFields(result)
+	fields := extractTopLevelFields(result, apiInfo.Resource)
 	return fields, nil
 }
 
@@ -124,6 +135,16 @@ func analyzeUpdateCapability(config *rest.Config, apiInfo *APIInfo, rawObject *u
 
 	// DFS分析
 	dfsAnalyze(config, apiInfo, data, []string{}, "UPDATE", &fields)
+
+	return fields, nil
+}
+
+func analyzeCreateCapability(config *rest.Config, apiInfo *APIInfo, rawObject *unstructured.Unstructured) ([]string, error) {
+	fields := []string{}
+	data := rawObject.Object
+
+	// DFS分析
+	dfsAnalyze(config, apiInfo, data, []string{}, "CREATE", &fields)
 
 	return fields, nil
 }
@@ -182,7 +203,7 @@ func testFieldModification(config *rest.Config, apiInfo *APIInfo, fieldPath []st
 
 	path := buildSubResourcePath(apiInfo)
 
-	if verb == "UPDATE" {
+	if verb == "UPDATE" || verb == "CREATE" {
 		reqData, err = buildUpdateData(fieldPath, newValue)
 
 	} else if verb == "PATCH" {
@@ -219,14 +240,19 @@ func testFieldModification(config *rest.Config, apiInfo *APIInfo, fieldPath []st
 }
 
 // extractTopLevelFields 提取一级字段
-func extractTopLevelFields(data []byte) []string {
+func extractTopLevelFields(data []byte, resource string) []string {
 	var obj map[string]interface{}
 	if err := json.Unmarshal(data, &obj); err != nil {
 		return []string{}
 	}
-
+	pluralize := pluralize.NewClient()
 	fields := []string{}
 	for field := range obj {
+		if field == "kind" {
+			if pluralize.Plural(strings.ToLower(obj[field].(string))) != resource {
+				return []string{obj[field].(string)}
+			}
+		}
 		fields = append(fields, field)
 	}
 	return fields
@@ -234,7 +260,7 @@ func extractTopLevelFields(data []byte) []string {
 
 func main() {
 	// 从配置文件读取
-	configPath := "config.yaml"
+	configPath := "config.yaml" //config.yaml
 	if len(os.Args) > 1 {
 		configPath = os.Args[1]
 	}
@@ -276,7 +302,8 @@ func main() {
 		}
 
 		allResults = append(allResults, *result)
-		fmt.Printf("✓ Completed\n\n")
+		//fmt.Printf("✓ Completed\n\n")
+		//time.Sleep(10000 * time.Millisecond)
 	}
 
 	// 格式化所有结果

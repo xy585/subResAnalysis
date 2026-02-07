@@ -1,0 +1,33 @@
+apiVersion: internal.apiserver.k8s.io/v1
+kind: StorageVersion
+metadata:
+  name: example-crds.example.com
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of StorageVersion"
+  finalizers:
+    - example.com/finalizer
+spec:
+  commonEncodingVersion: v1
+  decodableVersions:
+    - v1
+    - v1beta1
+status:
+  conditions:
+    - type: Available
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: StorageVersionSynced
+      message: "StorageVersion has been synced successfully"
+  storageVersions:
+    - apiServerID: kube-apiserver-1
+      encodingVersion: v1
+      decodableVersions:
+        - v1
+        - v1beta1
+    - apiServerID: kube-apiserver-2
+      encodingVersion: v1
+      decodableVersions:
+        - v1

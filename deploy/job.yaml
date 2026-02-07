@@ -1,0 +1,97 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: example-job
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of Job"
+  finalizers:
+    - example.com/finalizer
+spec:
+  parallelism: 3
+  completions: 5
+  activeDeadlineSeconds: 3600
+  backoffLimit: 4
+  ttlSecondsAfterFinished: 100
+  suspend: false
+  template:
+    metadata:
+      labels:
+        app: example
+        job-group: batch
+      annotations:
+        description: "Pod template for Job"
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: busybox
+          image: busybox:1.36
+          imagePullPolicy: IfNotPresent
+          command:
+            - "/bin/sh"
+            - "-c"
+            - "echo Hello Job; sleep 30"
+          args:
+            - "--verbose"
+          workingDir: /app
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: ENV_VAR1
+              value: "value1"
+            - name: ENV_VAR2
+              valueFrom:
+                configMapKeyRef:
+                  name: example-config
+                  key: config-key
+            - name: SECRET_VAR
+              valueFrom:
+                secretKeyRef:
+                  name: example-secret
+                  key: secret-key
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config
+      volumes:
+        - name: config-volume
+          configMap:
+            name: example-config
+      nodeSelector:
+        disktype: ssd
+      tolerations:
+        - key: "key1"
+          operator: "Exists"
+          effect: "NoSchedule"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values:
+                      - ssd
+status:
+  active: 1
+  succeeded: 2
+  failed: 1
+  startTime: "2026-02-07T14:00:00Z"
+  completionTime: "2026-02-07T14:30:00Z"
+  conditions:
+    - type: Complete
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:30:00Z"
+      reason: Completed
+      message: "Job completed successfully"

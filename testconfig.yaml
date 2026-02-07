@@ -1,0 +1,27 @@
+output:
+  # 输出模式: stdout (标准输出) 或 file (文件)
+  mode: stdout
+  # 当mode为file时，指定输出文件路径
+  filePath: ""
+
+subResources:
+  - api: "/apis/networking.k8s.io/v1/servicecidrs/kubernetes/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+  - api: "/apis/resource.k8s.io/v1/namespaces/default/resourceclaims/example-resourceclaim/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+  - api: "/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/example-prioritylevel/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH
+  - api: "/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/example-flowschema/status"
+    verbs:
+      - GET
+      - UPDATE
+      - PATCH

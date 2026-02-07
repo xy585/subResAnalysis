@@ -1,0 +1,56 @@
+apiVersion: resource.k8s.io/v1alpha2
+kind: PodSchedulingContext
+metadata:
+  name: example-podschedulingcontext
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of PodSchedulingContext"
+  finalizers:
+    - example.com/finalizer
+spec:
+  podName: example-pod
+  resourceClaims:
+    - name: example-claim
+      namespace: default
+      resourceClaimSpecName: example-resourceclass
+      allocationMode: Immediate
+      template:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              cpu: "2"
+              memory: "4Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          parameters:
+            param1: value1
+  nodeName: node-1
+  tolerations:
+    - key: "example-key"
+      operator: "Exists"
+      effect: "NoSchedule"
+status:
+  conditions:
+    - type: PodScheduled
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: Succeeded
+      message: "Pod successfully scheduled"
+  nominatedNodeName: node-1
+  resourceClaimsStatus:
+    - name: example-claim
+      allocatedResources:
+        cpu: "2"
+        memory: "4Gi"
+      conditions:
+        - type: Allocated
+          status: "True"
+          lastTransitionTime: "2026-02-07T14:01:00Z"
+          reason: AllocationSucceeded
+          message: Resources allocated successfully

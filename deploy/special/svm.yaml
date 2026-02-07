@@ -1,0 +1,28 @@
+apiVersion: apiserver.k8s.io/v1
+kind: StorageVersionMigration
+metadata:
+  name: svm
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of StorageVersionMigration"
+  finalizers:
+    - example.com/finalizer
+spec:
+  resource:
+    group: example.com
+    resource: examples
+status:
+  conditions:
+    - type: Succeeded
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: MigrationCompleted
+      message: "Migration completed successfully"
+  phase: Completed
+  startTime: "2026-02-07T13:55:00Z"
+  completionTime: "2026-02-07T14:00:00Z"
+  migrationVersion:
+    apiVersion: v1
+    kind: Example

@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: example-rc
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of ReplicationController"
+  finalizers:
+    - example.com/finalizer
+spec:
+  replicas: 3
+  minReadySeconds: 10
+  selector:
+    app: example
+    tier: backend
+  template:
+    metadata:
+      labels:
+        app: example
+        tier: backend
+      annotations:
+        description: "Pod template for RC"
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26
+          imagePullPolicy: IfNotPresent
+          command:
+            - "/bin/sh"
+            - "-c"
+            - "echo Hello Kubernetes"
+          args:
+            - "--verbose"
+          workingDir: /app
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          env:
+            - name: ENV_VAR1
+              value: "value1"
+            - name: ENV_VAR2
+              valueFrom:
+                configMapKeyRef:
+                  name: example-config
+                  key: config-key
+            - name: SECRET_VAR
+              valueFrom:
+                secretKeyRef:
+                  name: example-secret
+                  key: secret-key

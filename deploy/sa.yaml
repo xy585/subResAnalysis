@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  uid: ea2580d7-c3c6-473e-b439-c081e6d3524b
+  name: example-serviceaccount
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of ServiceAccount"
+  finalizers:
+    - example.com/finalizer
+secrets:
+  - name: example-secret
+imagePullSecrets:
+  - name: example-pull-secret
+automountServiceAccountToken: true

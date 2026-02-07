@@ -1,0 +1,22 @@
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  name: v1.example.com
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of APIService"
+  finalizers:
+    - example.com/finalizer
+spec:
+  service:
+    name: example-apiserver
+    namespace: default
+    port: 443
+  group: example.com
+  version: v1
+  insecureSkipTLSVerify: false
+  caBundle: ""
+  groupPriorityMinimum: 1000
+  versionPriority: 15

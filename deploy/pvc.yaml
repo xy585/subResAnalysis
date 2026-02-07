@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: my-app-pvc
+  namespace: default
+  labels:
+    app: my-app
+    environment: prod
+  annotations:
+    description: "Example PVC covering main fields"
+  finalizers:
+    - kubernetes.io/pvc-protection
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: fast
+  volumeName: example-pv
+  resources:
+    requests:
+      storage: 10Gi
+  selector:
+    matchLabels:
+      app: my-app
+    matchExpressions:
+      - key: environment
+        operator: In
+        values:
+          - prod
+status:
+  phase: Bound

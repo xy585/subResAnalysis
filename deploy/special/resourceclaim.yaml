@@ -1,0 +1,12 @@
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaim
+metadata:
+  name: example-resourceclaim
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of ResourceClaim"
+  finalizers:
+    - example.com/finalizer

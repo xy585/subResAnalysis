@@ -1,0 +1,105 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: example-daemonset
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of DaemonSet"
+  finalizers:
+    - example.com/finalizer
+spec:
+  selector:
+    matchLabels:
+      app: example
+      tier: backend
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: example
+        tier: backend
+      annotations:
+        description: "Pod template for DaemonSet"
+    spec:
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        disktype: ssd
+      tolerations:
+        - key: "key1"
+          operator: "Exists"
+          effect: "NoSchedule"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values:
+                      - ssd
+      containers:
+        - name: nginx
+          image: nginx:1.26
+          imagePullPolicy: IfNotPresent
+          command:
+            - "/bin/sh"
+            - "-c"
+            - "echo Hello DaemonSet"
+          args:
+            - "--verbose"
+          workingDir: /app
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          env:
+            - name: ENV_VAR1
+              value: "value1"
+            - name: ENV_VAR2
+              valueFrom:
+                configMapKeyRef:
+                  name: example-config
+                  key: config-key
+            - name: SECRET_VAR
+              valueFrom:
+                secretKeyRef:
+                  name: example-secret
+                  key: secret-key
+          resources:
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+            requests:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config
+              readOnly: true
+      volumes:
+        - name: config-volume
+          configMap:
+            name: example-config
+status:
+  currentNumberScheduled: 3
+  numberMisscheduled: 0
+  desiredNumberScheduled: 3
+  numberReady: 2
+  updatedNumberScheduled: 2
+  numberAvailable: 2
+  numberUnavailable: 1
+  observedGeneration: 1
+  conditions:
+    - type: Available
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: MinimumReplicasAvailable
+      message: "DaemonSet has minimum available pods"

@@ -1,0 +1,116 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: example-statefulset
+  namespace: default
+  labels:
+    app: example
+    env: test
+  annotations:
+    description: "Full example of StatefulSet"
+  finalizers:
+    - example.com/finalizer
+spec:
+  serviceName: example-headless
+  replicas: 3
+  podManagementPolicy: OrderedReady
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      partition: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: example
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: example
+        tier: backend
+      annotations:
+        description: "Pod template for StatefulSet"
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.26
+          imagePullPolicy: IfNotPresent
+          command:
+            - "/bin/sh"
+            - "-c"
+            - "echo Hello StatefulSet"
+          args:
+            - "--verbose"
+          workingDir: /app
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          env:
+            - name: ENV_VAR1
+              value: "value1"
+            - name: ENV_VAR2
+              valueFrom:
+                configMapKeyRef:
+                  name: example-config
+                  key: config-key
+            - name: SECRET_VAR
+              valueFrom:
+                secretKeyRef:
+                  name: example-secret
+                  key: secret-key
+          resources:
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+            requests:
+              cpu: "1"
+              memory: "1Gi"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        disktype: ssd
+      tolerations:
+        - key: "key1"
+          operator: "Exists"
+          effect: "NoSchedule"
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values:
+                      - ssd
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          app: example
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Gi
+        storageClassName: standard
+status:
+  observedGeneration: 1
+  replicas: 3
+  readyReplicas: 2
+  currentReplicas: 3
+  updatedReplicas: 2
+  currentRevision: example-statefulset-abc123
+  updateRevision: example-statefulset-def456
+  collisionCount: 0
+  conditions:
+    - type: Ready
+      status: "True"
+      lastTransitionTime: "2026-02-07T14:00:00Z"
+      reason: AllPodsReady
+      message: "All StatefulSet pods are ready"

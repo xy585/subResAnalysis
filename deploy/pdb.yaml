@@ -1,0 +1,49 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: example-pdb
+  namespace: default
+
+  labels:
+    app: my-app
+    environment: prod
+
+  annotations:
+    description: "PodDisruptionBudget example covering most fields"
+
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: my-app
+      uid: 11111111-2222-3333-4444-555555555555
+      controller: true
+      blockOwnerDeletion: true
+
+  finalizers:
+    - example.com/finalizer
+
+spec:
+  minAvailable: 2
+
+  selector:
+    matchLabels:
+      app: my-app
+    matchExpressions:
+      - key: tier
+        operator: In
+        values:
+          - backend
+          - api
+
+status:
+  observedGeneration: 1
+  disruptionsAllowed: 1
+  currentHealthy: 3
+  desiredHealthy: 2
+  expectedPods: 3
+  conditions:
+    - type: DisruptionAllowed
+      status: "True"
+      reason: SufficientPods
+      message: "The number of available pods is sufficient"
+      lastTransitionTime: "2026-01-01T00:00:00Z"

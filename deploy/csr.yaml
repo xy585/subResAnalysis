@@ -1,0 +1,48 @@
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: my-app-csr
+  namespace: default
+
+  labels:
+    app: my-app
+    environment: prod
+
+  annotations:
+    description: "Example CSR covering most fields"
+
+  ownerReferences:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: my-app
+      uid: 11111111-2222-3333-4444-555555555555
+      controller: true
+      blockOwnerDeletion: true
+
+  finalizers:
+    - example.com/finalizer
+
+spec:
+  request: "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQ2h6Q0NBVzhDQVFBd1FqRUxNQWtHQTFVRUJoTUNXRmd4RlRBVEJnTlZCQWNNREVSbFptRjFiSFFnUTJsMAplVEVjTUJvR0ExVUVDZ3dUUkdWbVlYVnNkQ0JEYjIxd1lXNTVJRXgwWkRDQ0FTSXdEUVlKS29aSWh2Y05BUUVCCkJRQURnZ0VQQURDQ0FRb0NnZ0VCQUtuQVBiMVN4aktHc2tsTU05UnJUZkw5NzVxaHVvdDh3YXdKRjllSzhyNGYKY29SOE80L0dVUCtEODQzbXRuQ0x6ZlBWTHNHTk5uZTRUMnpkTFYwU1JJT2VUa1NMcFA0TElzQzJkVHNpMmtYYgo3MkRpMzFDbVpqdUc4aGNVMFBreC95aUZVZk10WDJQSzNPY1FWMmNxMGVDUzh0U05mTkVRMHNRYkdsN2dCUHFnCjJFQzh1TDV3anNTQVYwcHM3UU1jQldCdml4RWVtcU1pNlJGZi9xYTh3cjZKZEkxZjJvRjBBRGlxVldzcUhEK3kKR1ZvUzlOeXVReGJ0aVRCaVJhelc5blUyK0JrK2twVFlUdXR1ZVRndTN6VlFQV1lvRmU5UFlLN0dHUy82QTZPNgpiRVhNNTQ0bktGS1BOdVBWU3V6U2N2R2JnanZJcitYQktLOVF5c2E2NlgwQ0F3RUFBYUFBTUEwR0NTcUdTSWIzCkRRRUJDd1VBQTRJQkFRQVlJWno2QkVTTGlnVWRob2dyVG5jQ0pkRndiS3R3ZlNuMGZDTDZQTnBGNWJQK0kvWkEKdlpqQ0JlUjdsYi96Z0paeWFzc0NhdkdyaGxKUTVDNnhyWHU3WmRML1JXNkNLSy9tb1BlMHAzM21wdEJsSjFEYgorNlBjNytPOGtuZE5ETkJsWXFnZWhQY0kySmIwTC8xblZxZVVHbVIyeEtTWnVlUDBQUDJFYnhHcHkwenhuUFV4Ci9rM2NwaEJMUlQ2emV4NHpKOURuUURxK0JFdi9xTC9wcCtreWQwd2hmTWZ3UDNNRlEvMGcyS3lvS01FWHI0UlUKenlYVkovREtENmJTUEhWZXNHZHJ4L1V5Vlh3anc2TXVpc29GOWJaamI1REh3VWJSREhNL1g1NzV2OTBWck5McApJWVhuaG42Vmlhem5NUW9xdzNqWG1hbEpJSzZKQzVIeTk2cW0KLS0tLS1FTkQgQ0VSVElGSUNBVEUgUkVRVUVTVC0tLS0tCg=="
+  signerName: kubernetes.io/kube-apiserver-client
+  expirationSeconds: 86400   
+  usages:
+    - digital signature
+    - key encipherment
+    - client auth
+  username: my-user
+  uid: "12345678-aaaa-bbbb-cccc-9876543210ab"
+  groups:
+    - system:masters
+  extra:
+    someKey:
+      - someValue1
+      - someValue2
+
+status:
+  conditions:
+    - type: Approved
+      status: "True"
+      reason: "ManualApproval"
+      message: "CSR approved for testing"
+      lastUpdateTime: "2026-02-07T00:00:00Z"

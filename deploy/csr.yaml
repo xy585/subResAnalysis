@@ -12,10 +12,10 @@ metadata:
     description: "Example CSR covering most fields"
 
   ownerReferences:
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: my-app
-      uid: 11111111-2222-3333-4444-555555555555
+    - apiVersion: rbac.authorization.k8s.io/v1
+      kind: ClusterRole
+      name: view
+      uid: 89e850d9-3357-45f0-9673-55e92b3a3f3f
       controller: true
       blockOwnerDeletion: true
 

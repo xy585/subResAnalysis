@@ -8,6 +8,13 @@ metadata:
     env: test
   annotations:
     description: "Full example of Job"
+  ownerReferences:
+    - apiVersion: v1
+      kind: ServiceAccount
+      name: example-serviceaccount
+      uid: ea2580d7-c3c6-473e-b439-c081e6d3524b
+      controller: true
+      blockOwnerDeletion: true
   finalizers:
     - example.com/finalizer
 spec:

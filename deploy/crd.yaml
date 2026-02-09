@@ -7,6 +7,13 @@ metadata:
     env: test
   annotations:
     description: "Full example of CRD"
+  ownerReferences:
+    - apiVersion: rbac.authorization.k8s.io/v1
+      kind: ClusterRole
+      name: view
+      uid: 89e850d9-3357-45f0-9673-55e92b3a3f3f
+      controller: true
+      blockOwnerDeletion: true
   finalizers:
     - example.com/finalizer
 spec:

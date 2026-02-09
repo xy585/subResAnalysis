@@ -12,10 +12,10 @@ metadata:
     description: "PodDisruptionBudget example covering most fields"
 
   ownerReferences:
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: my-app
-      uid: 11111111-2222-3333-4444-555555555555
+    - apiVersion: v1
+      kind: ServiceAccount
+      name: example-serviceaccount
+      uid: ea2580d7-c3c6-473e-b439-c081e6d3524b
       controller: true
       blockOwnerDeletion: true
 
